@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Miuix (HyperOS style) UI -->
+    <string name="miuix_app_name">Gadgetbridge (Miuix UI)</string>
+    <string name="miuix_no_devices">No devices paired yet.\nTap + to scan for devices.</string>
+    <string name="miuix_add_device_label">Pair a new device</string>
+    <string name="miuix_hr_fmt">%1$d bpm</string>
+    <string name="miuix_battery_fmt">%1$d%%</string>
+    <string name="miuix_steps_fmt">%1$s steps</string>
+    <string name="miuix_sleep_fmt">%1$dh %2$dmin sleep</string>
+</resources>

@@ -1,0 +1,37 @@
+# Builds the debug APK with the Miuix UI changes, so it can be installed and tested.
+name: Build Miuix UI (debug APK)
+
+on:
+  push:
+    branches:
+      - miuix-ui
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # BuildGitChangelogTask needs the full history for version codes/changelog
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK (mainline flavor)
+        run: ./gradlew :app:assembleMainlineDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: gadgetbridge-miuix-debug-apk
+          path: app/build/outputs/apk/mainline/debug/*.apk
+          if-no-files-found: error
