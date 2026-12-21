@@ -23,8 +23,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # The ubuntu-latest runner image ships the Android SDK already.
+      # AGP auto-installs any missing platform/build-tools.
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
       - name: Build debug APK (mainline flavor)
         run: ./gradlew :app:assembleMainlineDebug --no-daemon --stacktrace
