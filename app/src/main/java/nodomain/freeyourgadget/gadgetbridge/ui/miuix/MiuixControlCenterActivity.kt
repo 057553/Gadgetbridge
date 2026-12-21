@@ -149,7 +149,7 @@ class MiuixControlCenterActivity : AbstractMiuixActivity() {
 
     private fun refreshUi() {
         val now = SystemClock.elapsedRealtime()
-        val devices = GBApplication.app().getDeviceManager().getDevices()
+        val devices = GBApplication.app().deviceManager.devices
         val list = devices.map { dev ->
             val hr = currentHeartRate[dev]?.takeIf {
                 val receivedAt = currentHeartRateReceivedAt[dev] ?: 0L
@@ -178,7 +178,7 @@ class MiuixControlCenterActivity : AbstractMiuixActivity() {
         object : DBAccess("get miuix activity data", this, false) {
             override fun doInBackground(db: DBHandler) {
                 val devices: List<GBDevice> = single?.let { listOf(it) }
-                    ?: GBApplication.app().getDeviceManager().getDevices()
+                    ?: GBApplication.app().deviceManager.devices
                 for (dev in devices) {
                     val coordinator = dev.deviceCoordinator
                     val showActivityCard = GBApplication.getDevicePrefs(dev)
@@ -214,12 +214,12 @@ class MiuixControlCenterActivity : AbstractMiuixActivity() {
 
     private fun onDeviceClick(device: UiDevice) {
         if (device.initialized || device.connected) {
-            GBApplication.app().getDeviceManager().getDevices()
+            GBApplication.app().deviceManager.devices
                 .firstOrNull { it.address == device.address }
                 ?.let { DeviceSettingsActivity.start(this, it) }
         } else {
             GB.toast(baseContext, R.string.controlcenter_snackbar_connecting, Toast.LENGTH_LONG, GB.INFO)
-            GBApplication.app().getDeviceManager().getDevices()
+            GBApplication.app().deviceManager.devices
                 .firstOrNull { it.address == device.address }
                 ?.let { GBApplication.deviceService(it).connect() }
         }
