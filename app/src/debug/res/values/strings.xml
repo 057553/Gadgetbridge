@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug-only overrides so the Miuix build can coexist with the official
+     Gadgetbridge app on the same device. -->
+<resources>
+    <!-- Must not collide with the official app's Pebble provider authority,
+         otherwise installation fails with INSTALL_FAILED_CONFLICTING_PROVIDER. -->
+    <string translatable="false" name="pebble_content_provider">com.getpebble.android.provider.miuix</string>
+    <!-- Distinguish the classic control center entry from the official app icon. -->
+    <string translatable="false" name="title_activity_controlcenter">Gadgetbridge (Miuix)</string>
+</resources>

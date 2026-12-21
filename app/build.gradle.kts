@@ -150,6 +150,13 @@ android {
     }
 
     buildTypes {
+        getByName("debug") {
+            // Separate application id so the Miuix debug build installs
+            // alongside the official release APK instead of replacing it.
+            applicationIdSuffix = ".miuix"
+            versionNameSuffix = "-miuix"
+        }
+
         getByName("release") {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
