@@ -159,7 +159,7 @@ class MiuixControlCenterActivity : AbstractMiuixActivity() {
             UiDevice(
                 address = dev.address,
                 name = dev.aliasOrName,
-                stateText = if (dev.isBusy) dev.busyTask else dev.getStateString(this),
+                stateText = if (dev.isBusy) (dev.busyTask ?: "") else dev.getStateString(this),
                 iconRes = dev.deviceCoordinator.defaultIconResource,
                 batteryLevel = dev.getBatteryLevel(0),
                 busy = dev.isBusy,
